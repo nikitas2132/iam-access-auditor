@@ -23,7 +23,12 @@ def audit(employees, accounts, policy, today):
         person = hr.get(acc["emp_id"])
 
         # Leavers and orphans
-        if person is None:
+        if user.startswith("svc_"):
+            # Service accounts have no HR record, but need an active employee as owner
+            owner = hr.get(acc.get("owner"))
+            if owner is None or owner["status"] != "active":
+                findings.append(("HIGH", user, "Service account without an active owner"))
+        elif person is None:
             findings.append(("HIGH", user, "Orphan account: no HR record"))
         elif person["status"] == "terminated":
             findings.append(("CRITICAL", user, "Leaver still has an enabled account"))

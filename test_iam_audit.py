@@ -29,6 +29,14 @@ class AuditTests(unittest.TestCase):
         issues = run("active", account(groups="IT-Users;Admins", mfa="false"))
         self.assertIn("Privileged account without MFA", issues)
 
+    def test_service_account_with_owner(self):
+        acc = account(username="svc_x", emp_id="", owner="1")
+        self.assertNotIn("Service account without an active owner", run("active", acc))
+
+    def test_service_account_without_owner(self):
+        acc = account(username="svc_x", emp_id="", owner="")
+        self.assertIn("Service account without an active owner", run("active", acc))
+
 
 if __name__ == "__main__":
     unittest.main()
