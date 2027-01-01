@@ -1,0 +1,10 @@
+{
+  "roles": {
+    "Finance": ["AllStaff", "Finance-Users"],
+    "IT": ["AllStaff", "IT-Users"],
+    "HR": ["AllStaff", "HR-Users"]
+  },
+  "privileged_groups": ["Domain-Admins"],
+  "sod_conflicts": [["Payments-Create", "Payments-Approve"]],
+  "stale_days": 90
+}

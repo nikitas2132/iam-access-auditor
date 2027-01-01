@@ -1,0 +1,7 @@
+username,emp_id,enabled,groups,mfa,last_login,owner
+alice,1001,true,AllStaff;Finance-Users;Payments-Create;Payments-Approve,true,2026-12-20,
+bob,1002,true,AllStaff;IT-Users;Domain-Admins,false,2026-12-28,
+carol,1003,true,AllStaff;HR-Users,true,2026-11-02,
+dan,1004,true,AllStaff;Finance-Users;HR-Users,true,2026-08-01,
+svc_old,,true,AllStaff,false,2025-03-10,
+svc_backup,,true,AllStaff,false,2026-12-31,1002
